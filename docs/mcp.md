@@ -48,7 +48,11 @@ For installing and updating the app itself, see [deployment.md](deployment.md).
 | Local (stdio) | `php artisan mcp:start web-monitoring` | None; runs as the local user |
 | HTTP | `POST /mcp` | `Authorization: Bearer <MCP_TOKEN>` |
 
-The HTTP endpoint is off (returns 404) until `MCP_TOKEN` is set in `.env`:
+**OAuth (recommended):** Add `https://monitor.demo-ku.com/mcp` as a remote connector without a custom header. Sign in to Filament and verify the callback before approving. All 15 tools are included, including edits, deletion, logs and code snippets. Revoke via the admin user menu → Koneksi MCP (`/oauth/connections`). Access tokens expire after one hour; refresh tokens rotate and last 30 days. The server supports public clients via `/oauth/register` and authorization code with PKCE S256. Use `mcp:use` and the exact `/mcp` resource. Register a loopback HTTP callback or a supported client callback (see MonitorOAuthController). No arbitrary remote callbacks.
+
+Deployment: migrate, run `php artisan passport:keys` once as the app owner, set HTTPS `APP_URL` and `MCP_OAUTH_ENABLED=true`, then refresh config and route caches. Keep keys private and persistent. Permit `/.well-known/oauth-{protected-resource,authorization-server}` with and without `/mcp` in the web server. Test with `php artisan passport:keys` on an isolated test installation before running PHPUnit. Do not replace existing production keys.
+
+The HTTP endpoint returns 404 if neither OAuth nor the optional legacy token is enabled:
 
 ```env
 MCP_TOKEN=a-long-random-string
@@ -150,6 +154,6 @@ claude mcp add --transport http web-monitoring https://your-domain.com/mcp \
 - **Test the command by hand**: run the command from your config in a terminal. It should wait for input without printing errors (Ctrl+C to exit).
 - **`php` or `ssh` not found**: use the full path to the executable in `command`.
 - **Empty or wrong data**: the server is reading a different database from the one you expect; see "Pick the option" above.
-- **HTTP returns 404**: `MCP_TOKEN` isn't set, or the config is cached; run `php artisan config:clear`.
-- **HTTP returns 401**: the token in your client doesn't match `MCP_TOKEN`.
+- **HTTP returns 404**: both OAuth and static tokens are disabled, or the config is cached; run `php artisan config:clear`.
+- **HTTP returns 401**: reconnect via OAuth or check your legacy bearer token.
 - **`run-monitoring` results never appear**: no queue worker is running on that machine.

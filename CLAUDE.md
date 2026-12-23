@@ -179,7 +179,7 @@ The app exposes an MCP (Model Context Protocol) server via `laravel/mcp`, so AI 
 
 - **Server**: `app/Mcp/Servers/WebMonitoringServer.php`, registered in `routes/ai.php`
 - **Local (stdio)**: `php artisan mcp:start web-monitoring`
-- **Remote (HTTP)**: `POST /mcp` with `Authorization: Bearer <MCP_TOKEN>`; disabled (404) when `MCP_TOKEN` is empty
+- **Remote (HTTP)**: `POST /mcp` with Passport OAuth or static `MCP_TOKEN`; disabled if neither is enabled.
 - **Tools** (`app/Mcp/Tools/`):
   - `get-status-summary` - status counts, average response time, sites needing attention
   - `list-websites` - websites with latest result (filter by search, is_active, status)

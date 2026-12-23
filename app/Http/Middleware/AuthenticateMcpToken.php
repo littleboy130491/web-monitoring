@@ -8,22 +8,23 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AuthenticateMcpToken
 {
-    /**
-     * Require a bearer token matching MCP_TOKEN. The HTTP MCP endpoint is
-     * disabled entirely when no token is configured.
-     */
     public function handle(Request $request, Closure $next): Response
     {
         $token = (string) config('monitoring.mcp_token');
-
-        if ($token === '') {
+        $bearer = (string) $request->bearerToken();
+        if ($token !== '' && hash_equals($token, $bearer)) {
+            return $next($request);
+        }
+        if (! config('monitoring.mcp_oauth') && $token === '') {
             abort(404);
         }
-
-        if (! hash_equals($token, (string) $request->bearerToken())) {
-            return response()->json(['error' => 'Unauthorized'], 401);
+        if (config('monitoring.mcp_oauth') && $bearer !== '' && substr_count($bearer, '.') === 2) {
+            $user = $request->user('api');
+            if ($user && $user->tokenCan('mcp:use') && $user->canAccessPanel(\Filament\Facades\Filament::getPanel('admin'))) {
+                return $next($request);
+            }
         }
 
-        return $next($request);
+        return response()->json(['error' => 'Unauthorized'], 401);
     }
 }

@@ -27,6 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->userMenuItems([\Filament\Navigation\MenuItem::make()->visible(fn () => config('monitoring.mcp_oauth'))->label('Koneksi MCP')->url('/oauth/connections')->icon('heroicon-o-link')])
             ->colors([
                 'primary' => Color::Amber,
             ])

@@ -36,9 +36,10 @@ return [
     ),
 
     /*
-     | Bearer token required by the HTTP MCP endpoint (/mcp).
-     | Leave MCP_TOKEN empty to disable the HTTP endpoint; the local
+     | Optional static token for /mcp. Disable both OAuth and the
+     | static token to disable remote access. The local
      | stdio server (php artisan mcp:start web-monitoring) is unaffected.
      */
+    'mcp_oauth' => env('MCP_OAUTH_ENABLED', false),
     'mcp_token' => env('MCP_TOKEN'),
 ];

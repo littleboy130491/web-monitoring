@@ -11,6 +11,7 @@
         "guzzlehttp/guzzle": "^7.9",
         "laravel/framework": "^12.0",
         "laravel/mcp": "^1.0",
+        "laravel/passport": "^13",
         "laravel/tinker": "^2.10.1",
         "spatie/browsershot": "^5.0",
         "symfony/http-client": "^7.4",

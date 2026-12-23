@@ -122,7 +122,7 @@ The local MCP server (`php artisan mcp:start web-monitoring`) needs nothing here
 MCP_TOKEN=   # php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
 ```
 
-Leave it empty to keep `/mcp` disabled (it returns 404). The endpoint can read the error log and source code, so only enable it over HTTPS and keep the token secret. See [mcp.md](mcp.md).
+Leave it empty and keep `MCP_OAUTH_ENABLED=false` to disable HTTP MCP. For OAuth follow docs/mcp.md. The endpoint can read the error log and source code, so only enable it over HTTPS and keep the token secret. See [mcp.md](mcp.md).
 
 ### AI analysis (optional)
 

@@ -145,7 +145,7 @@ class WebMonitoringMcpServerTest extends TestCase
     {
         $payload = ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'ping'];
 
-        config(['monitoring.mcp_token' => null]);
+        config(['monitoring.mcp_token' => null, 'monitoring.mcp_oauth' => false]);
         $this->postJson('/mcp', $payload)->assertNotFound();
 
         config(['monitoring.mcp_token' => 'secret']);

@@ -233,7 +233,7 @@ Web Monitor includes an MCP server so AI clients such as Claude Desktop and Clau
 php artisan mcp:start web-monitoring
 ```
 
-Over HTTP, the server is at `POST /mcp` and needs `Authorization: Bearer <MCP_TOKEN>`. It stays off until `MCP_TOKEN` is set in `.env`.
+Remote MCP: `POST /mcp` with Passport OAuth (S256 PKCE) or a legacy `MCP_TOKEN`. Disabled if neither is configured.
 
 See [docs/mcp.md](docs/mcp.md) for the tool list and setup steps for Claude Desktop and Claude Code.
 
